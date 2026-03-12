@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:8000"
+    volumes:
+      - .:/var/www/package
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_KEY=
+      - CACHE_DRIVER=file
+      - QUOTES_RATE_LIMIT_MAX=30
+      - QUOTES_RATE_LIMIT_DECAY=60
